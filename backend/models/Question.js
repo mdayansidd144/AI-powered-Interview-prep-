@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const questionSchema = new mongoose.Schema({
-    Session: {
+    session: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Session',
       required: true,
@@ -12,6 +12,6 @@ const questionSchema = new mongoose.Schema({
       type: Boolean,
       default: false
     },
-}
+},
 {timestamps: true});
 module.exports = mongoose.model('Question',questionSchema);

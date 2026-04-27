@@ -7,8 +7,11 @@ import LandingPage from './pages/LandingPage';
 import Dashboard from './pages/Home/Dashboard';
 import InterviewPrep from './pages/InterviewPrep/InterviewPrep';
 import Modal from './components/Modal';
+import UserProvider from './context/userContext';
+import CreateSessionForm from './pages/Home/CreateSessionForm';
 const App = () => {
   return (
+    <UserProvider>
       <div>
         <Router>
           {/*Default Routes*/}
@@ -17,6 +20,7 @@ const App = () => {
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<SignUp />} />
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/create-session" element={<CreateSessionForm />} />
               <Route path="/interview-prep/:sessionId" element={<InterviewPrep />} />
             </Routes>
         </Router>
@@ -29,6 +33,7 @@ const App = () => {
         }}
         />
       </div>
+      </UserProvider>
   )
 }
 

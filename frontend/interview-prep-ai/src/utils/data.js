@@ -1,4 +1,15 @@
-
+export const CARD_BG = [
+  { id: 1, bgcolor: 'linear-gradient(135deg, #e6f8f3 0%, #f7fcfa 100%)' },
+  { id: 2, bgcolor: 'linear-gradient(135deg, #efe9f7 0%, #fffde4 100%)' },
+  { id: 3, bgcolor: 'linear-gradient(135deg, #ea7ff7 0%, #f3fbf1 100%)' },
+  { id: 4, bgcolor: 'linear-gradient(135deg, #ff2e99 0%, #ff8f33 100%)' },
+  { id: 5, bgcolor: 'linear-gradient(135deg, #e7f6fe 0%, #f4fafd 100%)' },
+  { id: 6, bgcolor: 'linear-gradient(135deg, #f5f5f5 0%, #fbffb0 100%)' },
+  { id: 7, bgcolor: 'linear-gradient(135deg, #ff4fcc 0%, #ff8f44 100%)' },
+  { id: 8, bgcolor: 'linear-gradient(135deg, #e8fef3 0%, #f5ef88 100%)' },
+  { id: 9, bgcolor: 'linear-gradient(135deg, #f0ecff 0%, #f7f5ff 100%)' },
+  { id: 10, bgcolor: 'linear-gradient(135deg, #ff2f22 0%, #ff8f88 100%)' }
+];
 export const APP_FEATURES = [
   {
     id: "81",

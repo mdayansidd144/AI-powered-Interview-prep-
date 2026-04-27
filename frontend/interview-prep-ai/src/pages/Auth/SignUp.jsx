@@ -1,13 +1,19 @@
-import React ,{useState} from 'react'
+import React ,{useState,useContext} from 'react'
 import {useNavigate} from 'react-router-dom';
 import Input from '../../components/Inputs/Input';
+import axiosInstance from '../../utils/axiosInstance';
+import {API_PATHS} from "../../utils/apiPaths";
+import {validateEmail} from '../../utils/helper'
 import ProfilePhotoSelector from '../../components/Inputs/ProfilePhotoSelector';
+import {UserContext} from '../../context/userContext';
+import uploadImage from '../../utils/uploadimage';
 const SignUp = ({setCurrentPage}) => {
   const [profilePic,setProfilePic] = useState(null);
   const [fullName,setFullName] = useState("");
   const [email,setEmail]=useState('');
   const [password,setPassword]= useState('');
   const [error,setError]=useState(null);
+  const { updateUser } = useContext(UserContext);
   const navigate = useNavigate();
   const handleSignUp = async (e)=>{
     e.preventDefault();
@@ -26,7 +32,24 @@ const SignUp = ({setCurrentPage}) => {
     }
     setError("");
     // signup api call yaha se hoga 
-    try{}catch(error){
+    try{
+      if(profilePic){
+        const imgUploadRes = await uploadImage(profilePic);
+        profileImageUrl = imgUploadRes.imageUrl || "";
+      }
+      const response = await axiosInstance.post(API_PATHS.AUTH.REGISTER,{
+        name: fullName,
+        email,
+        password,
+        profileImageUrl,
+      });
+      const {token}=response.data;
+      if(token){
+        localStorage.setItem("token",token);
+        updateUser(response.data);
+        navigate("/dashboard");
+      }
+    }catch(error){
       if(error.response && error.response.data.message){
         setError(error.response.data.message);
       }else{

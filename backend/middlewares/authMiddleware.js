@@ -1,20 +1,26 @@
 const jwt = require('jsonwebtoken');
-const user = require('../models/User');
-// middleware to actually protect the routes
+const User = require('../models/User'); 
 const protect = async (req, res, next) => {
-  try{
+  try {
+    console.log("AUTH HEADER:", req.headers.authorization);
     let token = req.headers.authorization;
-    if(token && token.startsWith("Bearer")){
-      token = token.split("" )[1];
-      // extract the token
-      const decoded = jwt.verify(token,process.env.JWT_SECRET);
-      req.user = await user.findById(decoded.id).select("-password");
+    if (token && token.startsWith("Bearer ")) {
+      token = token.split(" ")[1];
+      console.log("TOKEN RECEIVED:", token);
+      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      console.log("DECODED:", decoded); 
+      const user = await User.findById(decoded.id).select("-password");
+      if (!user) {
+        return res.status(401).json({ message: "User not found" });
+      }
+      req.user = user;
       next();
-    }else{
-      res.status(401).json({message:"Not authorized, no token"});
+    } else {
+      return res.status(401).json({ message: "Not authorized, no token" });
     }
-  } catch(error){
-    res.status(401).json({message:"Not authorized, token failed"});
+  } catch (error) {
+    console.error("JWT ERROR:", error.message); // 🔥 ADD THIS
+    return res.status(401).json({ message: "Not authorized, token failed" });
   }
 };
-module.exports = {protect};
+module.exports = { protect };

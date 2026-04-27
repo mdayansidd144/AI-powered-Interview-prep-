@@ -42,10 +42,43 @@ const registerUser = async (req,res) => {
 //  @ route POST /api/auth/login
 // @access public
 const loginUser = async (req,res) => {
-}
+    try{
+        const {email,password} = req.body;
+        // check whether user exist or not
+        const user = await User.findOne({email});
+        if(!user){
+            return res.status(400).json({message:'Invalid credentials'});
+        }
+        // password match krta hai ya nahi
+        const isMatch = await bcrypt.compare(password,user.password);
+        if(!isMatch){
+            return res.status(400).json({message:'Invalid credentials'});
+        }
+        // return the user data with the jwt
+        res.json({
+            _id: user._id,
+            name: user.name,
+            email: user.email,
+            profileImageUrl: user.profileImageUrl,
+            token: generateToken(user._id),
+        });
+    } catch(error){
+        res.status(500).json({message:'Server error',error:error.message});
+    }
+};
 // @desc get user profile 
 //  @ route GET /api/auth/profile
 // @access private
 const getUserProfile = async (req,res) => {
+        try{
+            const user = await User.findById(req.user.id).select('-password');
+            // res.json({ user: req.user });
+            if(!user){
+                return res.status(404).json({message:'User not found'});
+            }
+            res.json(user);
+        } catch(error){
+            res.status(500).json({message:'Server error',error:error.message});
+        }
 };
 module.exports = {registerUser,loginUser,getUserProfile};
