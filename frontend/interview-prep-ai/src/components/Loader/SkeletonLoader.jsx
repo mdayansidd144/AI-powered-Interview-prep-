@@ -1,5 +1,4 @@
 import React from "react";
-
 const SkeletonLoader = () => {
   return (
     <div className="space-y-6">
