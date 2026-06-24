@@ -1,0 +1,15 @@
+{
+  "builds": [
+    {
+      "src": "frontend/interview-app/**",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "frontend/interview-app/build"
+      }
+    }
+  ],
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/frontend/interview-app/index.html" }
+  ]
+}
